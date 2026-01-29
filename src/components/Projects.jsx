@@ -4,38 +4,6 @@ import Magnet from './Magnet';
 const StickyStackedCards = () => {
   const cards = [
     {
-      tag: "Ecommerce",
-      title: "THE ARVAN",
-      description:
-        "A Modern And Elegant Website For Arvan, Showcasing High-End Fashion With A Minimal, Responsive Design That Highlights Products And Brand Identity.",
-      image: "img/arvan.png",
-      link: "https://www.thearvan.com",
-    },
-    {
-      tag: "Ecommerce",
-      title: "Raas Creation",
-      description:
-        "Raas Creation is an ethnic fashion brand website with a powerful admin panel and minimal UI design crafted by WebDrave.",
-      image: "img/Raas.png",
-      link: "https://raascreation.com/", // Add the link here
-    },
-    {
-      tag: "Showcasing Site",
-      title: "Petals Foundation",
-      description:
-        "Petals Foundation is a simple, elegant showcasing website designed by WebDrave to highlight the NGO's mission and initiatives.",
-      image: "img/Petals.png",
-      link: "https://petalsfoundation.in/", // Add the link here
-    },
-    {
-      tag: "Finance CRM / SaaS Website",
-      title: "Navi Mudra",
-      description:
-        "A CRM platform built for financial service providers to manage leads, loan applications, and customer interactions efficiently.",
-      image: "img/nm.png",
-      link: "https://www.navimudra.com/", // Add the link here
-    },
-    {
       tag: "Travel / Tourism Website",
       title: "Anaya Escapes",
       description:
@@ -50,6 +18,22 @@ const StickyStackedCards = () => {
         "An elegant e-commerce platform for wellness products, featuring a modern design that emphasizes tranquility and luxury. The site offers a seamless shopping experience with a focus on eco-friendly and sustainable products.",
       image: "img/tran.png",
       link: "https://www.tranquilitylux.com",
+    },
+    {
+      tag: "Finance CRM / SaaS Website",
+      title: "Navi Mudra",
+      description:
+        "A CRM platform built for financial service providers to manage leads, loan applications, and customer interactions efficiently.",
+      image: "img/nm.png",
+      link: "https://www.navimudra.com/", // Add the link here
+    },
+    {
+      tag: "Showcasing Site",
+      title: "Petals Foundation",
+      description:
+        "Petals Foundation is a simple, elegant showcasing website designed by WebDrave to highlight the NGO's mission and initiatives.",
+      image: "img/Petals.png",
+      link: "https://petalsfoundation.in/", // Add the link here
     },
     {
       tag: "Coming Soon",
