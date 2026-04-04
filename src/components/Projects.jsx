@@ -9,7 +9,7 @@ const StickyStackedCards = () => {
       description:
         "A travel agency curating personalized domestic and international trips designed for comfort, culture, and memorable experiences.",
       image: "img/ae.png",
-      link: "hhttps://www.anayaescapes.com/", // Add the link here
+      link: "https://www.anayaescapes.com/", 
     },
     {
       tag: "Ecommerce & Wellness",
@@ -25,21 +25,39 @@ const StickyStackedCards = () => {
       description:
         "A CRM platform built for financial service providers to manage leads, loan applications, and customer interactions efficiently.",
       image: "img/nm.png",
-      link: "https://www.navimudra.com/", // Add the link here
+      link: "https://www.navimudra.com/", 
     },
     {
-      tag: "Showcasing Site",
-      title: "Petals Foundation",
+      tag: "Travel / Tourism Website",
+      title: "Travelocity Tourism",
       description:
-        "Petals Foundation is a simple, elegant showcasing website designed by WebDrave to highlight the NGO's mission and initiatives.",
-      image: "img/Petals.png",
-      link: "https://petalsfoundation.in/", // Add the link here
+        "A comprehensive travel platform offering personalized tour packages, hotel bookings, and travel advisory services for global explorers.",
+      image: "img/travelocity.png",
+      link: "https://travelocitytourism.com/",
     },
     {
-      tag: "Coming Soon",
-      title: "Deuce",
-      description: "An exciting new project that's currently in development. Stay tuned for updates!",
-      image: "img/Deuce.png",
+      tag: "Travel Planning Platform",
+      title: "Travplan",
+      description:
+        "An intuitive travel planning tool that helps users create detailed itineraries and manage their travel schedules with ease.",
+      image: "img/travplan.png",
+      link: "https://travplan.in/",
+    },
+    {
+      tag: "SMM Agency Showcase",
+      title: "SUP",
+      description:
+        "A modern SMM agency showcasing site designed to highlight creative marketing strategies and client success stories.",
+      image: "img/sup.png",
+      comingSoon: true,
+      link: "#"
+    },
+    {
+      tag: "Internship Management CRM",
+      title: "Grand Tour",
+      description:
+        "A powerful 3-level CRM platform built for internship management, tracking student performance, and streamlining workflows.",
+      image: "img/grandtour.png",
       comingSoon: true,
       link: "#"
     },
@@ -50,7 +68,7 @@ const StickyStackedCards = () => {
       data-scroll
       data-scroll-section
       data-scroll-speed="0.1"
-      className="relative bg-black min-h-[240vh] py-[10vh] px-4 md:px-8"
+      className="relative bg-black min-h-[350vh] py-[10vh] px-4 md:px-8"
     >
       {/* Header Section */}
       <Magnet padding={50} disabled={false} magnetStrength={100}>
