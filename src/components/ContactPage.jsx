@@ -222,21 +222,39 @@ const ContactSection = () => {
                 201, 1st Floor, Gali No - 4, Panchseel Colony, Faridabad, Haryana 121013, India
               </p>
             </div>
-            <div>
-              <p className="text-xs uppercase tracking-wider text-heading mb-1">
-                GSTIN
-              </p>
-              <p className="text-white font-spacebold tracking-wider">
-                06GUCPD8376J1Z9
-              </p>
+            <div className="flex items-center gap-3">
+              <div className="h-12 w-12 bg-white rounded-full p-1 flex items-center justify-center flex-shrink-0">
+                <img
+                  src="/img/gst-badge.png"
+                  alt="GST logo"
+                  className="h-full w-full object-contain rounded-full"
+                />
+              </div>
+              <div>
+                <p className="text-xs uppercase tracking-wider text-heading mb-1">
+                  GSTIN
+                </p>
+                <p className="text-white font-spacebold tracking-wider">
+                  06GUCPD8376J1Z9
+                </p>
+              </div>
             </div>
-            <div>
-              <p className="text-xs uppercase tracking-wider text-heading mb-1">
-                Udyam (MSME) Reg. No.
-              </p>
-              <p className="text-white font-spacebold tracking-wider">
-                UDYAM-HR-03-0015854
-              </p>
+            <div className="flex items-center gap-3">
+              <div className="h-12 w-12 bg-white rounded-full p-1 flex items-center justify-center flex-shrink-0">
+                <img
+                  src="/img/msme-badge.png"
+                  alt="MSME logo"
+                  className="h-full w-full object-contain rounded-full"
+                />
+              </div>
+              <div>
+                <p className="text-xs uppercase tracking-wider text-heading mb-1">
+                  Udyam (MSME) Reg. No.
+                </p>
+                <p className="text-white font-spacebold tracking-wider">
+                  UDYAM-HR-03-0015854
+                </p>
+              </div>
             </div>
           </div>
         </div>
