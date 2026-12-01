@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ShieldCheck, BadgeCheck } from 'lucide-react';
 import Video from './landingvideo';
 import RoundedButton from './Button';
 import Magnet from './Magnet';
@@ -71,6 +71,24 @@ const Landingpage = () => {
             />
           </Magnet>
         </div>
+
+        <button
+          type="button"
+          onClick={() => navigate('/contact')}
+          className="mt-6 flex flex-wrap items-center justify-center gap-2.5 text-xs font-spacelight text-white/80 hover:text-white transition-colors cursor-pointer"
+        >
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/15 bg-white/5 backdrop-blur-sm">
+            <BadgeCheck size={14} className="text-purple" />
+            MSME (Udyam) Registered
+          </span>
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/15 bg-white/5 backdrop-blur-sm">
+            <ShieldCheck size={14} className="text-purple" />
+            GST Verified
+          </span>
+          <span className="text-white/60 text-[11px] uppercase tracking-wider px-2">
+            Operated by Soni Enterprises
+          </span>
+        </button>
       </div>
 
       <div className="absolute bottom-40 left-60 max-sm:top-30 max-sm:left-41 ">

@@ -256,7 +256,7 @@ const TextPressure = ({
         {/* Left Section */}
         <div className="w-full md:w-auto">
           <p className="text-sm text-white/70">
-            © {new Date().getFullYear()} WebDrave. All rights reserved.
+            © {new Date().getFullYear()} WebDrave • Operated by Soni Enterprises. All rights reserved.
           </p>
         </div>
 

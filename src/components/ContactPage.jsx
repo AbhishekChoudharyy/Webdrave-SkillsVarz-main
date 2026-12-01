@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ShieldCheck, BadgeCheck, MapPin } from 'lucide-react';
 import Magnet from './Magnet';
 
 const ContactSection = () => {
@@ -176,6 +177,70 @@ const ContactSection = () => {
           </div>
         </Magnet>
       </form>
+
+      {/* Official Registered Business Details Bar */}
+      <div className="mt-16 pt-8 border-t border-white/10">
+        <div className="w-full rounded-2xl border border-white/15 bg-black/40 p-6 md:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+            <div className="w-fit bg-white rounded-xl px-3.5 py-2.5 flex items-center justify-center flex-shrink-0">
+              <img
+                src="/img/soni-enterprises.png"
+                alt="Soni Enterprises logo"
+                className="h-9 w-auto object-contain"
+              />
+            </div>
+            <div>
+              <p className="text-xs font-spacelight uppercase tracking-widest text-heading mb-1">
+                Official Registered Entity
+              </p>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h3 className="text-xl sm:text-2xl font-spacebold text-white uppercase">
+                  Soni Enterprises
+                </h3>
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border border-purple/50 bg-purple/15 text-[11px] font-spacelight text-white">
+                  <ShieldCheck size={12} className="text-purple" />
+                  GST Verified
+                </span>
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border border-purple/50 bg-purple/15 text-[11px] font-spacelight text-white">
+                  <BadgeCheck size={12} className="text-purple" />
+                  MSME Registered
+                </span>
+              </div>
+              <p className="text-xs font-spacelight text-white/60 mt-1">
+                WebDrave operates under our official registered entity Soni Enterprises.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 lg:gap-8 text-sm font-spacelight">
+            <div>
+              <p className="text-xs uppercase tracking-wider text-heading mb-1 inline-flex items-center gap-1">
+                <MapPin size={12} className="text-purple" />
+                Registered Office
+              </p>
+              <p className="text-white/85 leading-relaxed">
+                201, 1st Floor, Gali No - 4, Panchseel Colony, Faridabad, Haryana 121013, India
+              </p>
+            </div>
+            <div>
+              <p className="text-xs uppercase tracking-wider text-heading mb-1">
+                GSTIN
+              </p>
+              <p className="text-white font-spacebold tracking-wider">
+                06GUCPD8376J1Z9
+              </p>
+            </div>
+            <div>
+              <p className="text-xs uppercase tracking-wider text-heading mb-1">
+                Udyam (MSME) Reg. No.
+              </p>
+              <p className="text-white font-spacebold tracking-wider">
+                UDYAM-HR-03-0015854
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
 
       {isSubmitted && (
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 px-4">

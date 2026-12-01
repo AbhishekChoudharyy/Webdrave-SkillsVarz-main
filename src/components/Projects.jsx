@@ -3,12 +3,45 @@ import Magnet from './Magnet';
 const StickyStackedCards = () => {
   const cards = [
     {
-      tag: "Travel / Tourism Website",
-      title: "Anaya Escapes",
+      tag: "Experiential Design Studio",
+      title: "Origo Atelier",
       description:
-        "A travel agency curating personalized domestic and international trips designed for comfort, culture, and memorable experiences.",
-      image: "/img/ae.png",
-      link: "https://www.anayaescapes.com/",
+        "A premier experiential design studio website transforming bold ideas into immersive spatial activations, anamorphic 3D, and exhibitions.",
+      image: "/img/origo-atelier.jpg",
+      link: "https://www.origoatelier.in/",
+    },
+    {
+      tag: "SMM Agency Showcase",
+      title: "SUP",
+      description:
+        "A modern SMM agency showcasing site designed to highlight creative marketing strategies and client success stories.",
+      image: "/img/sup.jpg",
+      link: "https://www.socialupmarketing.in/",
+    },
+    {
+      tag: "Interactive Music Experience",
+      title: "UPPERCUT — Urban Poet",
+      description:
+        "Official UPPERCUT mixtape album by Urban Poet — an 11-track archival interactive 3D CD listening experience.",
+      image: "/img/uppercut.jpg",
+      link: "https://uppercut.webdrave.com/",
+    },
+    {
+      tag: "Music & Artist Soundscape",
+      title: "Vichaar Universe",
+      status: "Under Development",
+      description:
+        "An interactive music soundscape and mixtape showcase for Vichaar Music, highlighting the VVVV mixtape series, live shows, and streaming platforms.",
+      image: "/img/vichaar-universe.jpg",
+      link: "https://vichaar-universe.vercel.app/",
+    },
+    {
+      tag: "D2C Food & Kitchen Brand",
+      title: "ParchPop",
+      description:
+        "A vibrant D2C brand experience for pre-printed, oven and air-fryer-ready parchment sheets with printed recipes, macros, and veg swaps.",
+      image: "/img/parchpop.jpg",
+      link: "https://www.parchpop.com/",
     },
     {
       tag: "Ecommerce & Wellness",
@@ -17,6 +50,14 @@ const StickyStackedCards = () => {
         "An elegant e-commerce platform for wellness products, featuring a modern design that emphasizes tranquility and luxury. The site offers a seamless shopping experience with a focus on eco-friendly and sustainable products.",
       image: "/img/tran.png",
       link: "https://www.tranquilitylux.com",
+    },
+    {
+      tag: "Internship Management CRM",
+      title: "Grand Tour",
+      description:
+        "A powerful 3-level CRM platform built for internship management, tracking student performance, and streamlining workflows.",
+      image: "/img/grandtour.jpg",
+      link: "https://www.grandtour.in/",
     },
     {
       tag: "Finance CRM / SaaS Website",
@@ -28,11 +69,11 @@ const StickyStackedCards = () => {
     },
     {
       tag: "Travel / Tourism Website",
-      title: "Travelocity Tourism",
+      title: "Anaya Escapes",
       description:
-        "A comprehensive travel platform offering personalized tour packages, hotel bookings, and travel advisory services for global explorers.",
-      image: "/img/travelocity.png",
-      link: "https://travelocitytourism.com/",
+        "A travel agency curating personalized domestic and international trips designed for comfort, culture, and memorable experiences.",
+      image: "/img/ae.png",
+      link: "https://www.anayaescapes.com/",
     },
     {
       tag: "Travel Planning Platform",
@@ -43,22 +84,30 @@ const StickyStackedCards = () => {
       link: "https://travplan.in/",
     },
     {
-      tag: "SMM Agency Showcase",
-      title: "SUP",
+      tag: "Artisan Exhibition / Craft Platform",
+      title: "Threads and Craft",
       description:
-        "A modern SMM agency showcasing site designed to highlight creative marketing strategies and client success stories.",
-      image: "/img/sup.png",
-      comingSoon: true,
-      link: "#"
+        "An Indian craft exhibition and cultural showcase website for Ananta Kriti (built for client Kommune.in), featuring venue details, exhibitor onboarding, and curated heritage storytelling.",
+      image: "/img/threadsandcraft.jpg",
+      link: "https://threadsandcraft.in/",
     },
     {
-      tag: "Internship Management CRM",
-      title: "Grand Tour",
+      tag: "Experiential Marketing Agency",
+      title: "Crazy Nib",
+      status: "Ongoing",
       description:
-        "A powerful 3-level CRM platform built for internship management, tracking student performance, and streamlining workflows.",
-      image: "/img/grandtour.png",
-      comingSoon: true,
-      link: "#"
+        "An experiential marketing and event agency showcase delivering memorable experiences across exhibitions, digital marketing, fabrication, and MICE.",
+      image: "/img/crazy-nib.jpg",
+      link: "https://crazy-nib-demo.vercel.app/",
+    },
+    {
+      tag: "Real-Time 3D & Game Engine",
+      title: "OGengine",
+      status: "Under Development",
+      description:
+        "A high-performance, developer-first 3D real-time graphics and game engine designed for WebGPU and Vulkan native platforms.",
+      image: "/img/ogengine.jpg",
+      link: "https://ogengine.netlify.app/",
     },
   ];
 
@@ -109,9 +158,16 @@ const StickyStackedCards = () => {
             )}
             {/* Left Side - Text */}
             <div className="flex-1 flex flex-col justify-center space-y-5 text-white">
-              <span className="inline-block border border-white/30 px-8 py-4 text-sm font-spacelight rounded-md w-fit text-[4vw] md:text-sm">
-                {card.tag}
-              </span>
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="inline-block border border-white/30 px-8 py-4 text-sm font-spacelight rounded-md w-fit text-[4vw] md:text-sm">
+                  {card.tag}
+                </span>
+                {card.status && (
+                  <span className="inline-block border border-purple bg-purple/20 px-4 py-2 text-xs font-spacebold uppercase tracking-wider text-white rounded-md w-fit">
+                    {card.status}
+                  </span>
+                )}
+              </div>
               <h2 className="text-[10vw] md:text-7xl font-spacebold">
                 {card.title}
               </h2>
