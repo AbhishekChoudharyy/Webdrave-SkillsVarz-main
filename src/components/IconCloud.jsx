@@ -1,5 +1,5 @@
 // IconCloud.jsx
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { renderToString } from "react-dom/server";
 
 function easeOutCubic(t) {

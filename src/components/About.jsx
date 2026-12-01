@@ -11,7 +11,7 @@ function StorySection() {
       <div className="text-right mb-10">
           <div>
             <p className="text-sm font-spacebold uppercase tracking-wide text-heading">3. Who We Are</p>
-            <h2 className="text-4xl font-spacelight mt-2 leading-snug">From sleek <span class='text-purple'>UI/UX</span> to powerful backend systems, we handle<br /> it all <span class='text-purple'>—</span> with a spark of <span class='text-purple'>INNOVATION</span> in every pixel.<br /> We don’t follow <span class='text-purple'>TRENDS</span> — we set them.
+            <h2 className="text-4xl font-spacelight mt-2 leading-snug">From sleek <span className='text-purple'>UI/UX</span> to powerful backend systems, we handle<br /> it all <span className='text-purple'>—</span> with a spark of <span className='text-purple'>INNOVATION</span> in every pixel.<br /> We don’t follow <span className='text-purple'>TRENDS</span> — we set them.
             </h2>
           </div>
         </div>
@@ -60,7 +60,7 @@ function StorySection() {
     className="relative h-[60vw] md:h-[40vw] rounded-lg overflow-hidden shadow-xl"
   >
     <img 
-      src="img/About.png" 
+      src="/img/About.png" 
       alt="Our agency team" 
       className="w-full h-full object-contain hover:scale-[105%] transition-transform duration-300 rounded-lg" 
     />

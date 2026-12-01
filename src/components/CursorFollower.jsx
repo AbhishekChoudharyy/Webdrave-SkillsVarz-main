@@ -1,18 +1,18 @@
-// src/components/Cursor.jsx
-import React, { useEffect, useRef, useState } from "react";
+// src/components/CursorFollower.jsx
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+
+const HOVER_SELECTOR = "button, a, .magnet, .cursor-hover, img";
 
 const Cursor = () => {
   const cursorRef = useRef(null);
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    // Check if the device is mobile
     const checkIsMobile = () => {
       setIsMobile(window.matchMedia("(max-width: 768px)").matches);
     };
 
-    // Run the check on load and on resize
     checkIsMobile();
     window.addEventListener("resize", checkIsMobile);
 
@@ -22,15 +22,15 @@ const Cursor = () => {
   }, []);
 
   useEffect(() => {
+    const cursor = cursorRef.current;
+    if (!cursor) return;
+
     if (isMobile) {
-      // Hide the cursor on mobile devices
-      if (cursorRef.current) {
-        cursorRef.current.style.display = "none";
-      }
-      return; // Exit early for mobile devices
+      cursor.style.display = "none";
+      return;
     }
 
-    const cursor = cursorRef.current;
+    cursor.style.display = "block";
 
     const moveCursor = (e) => {
       gsap.to(cursor, {
@@ -41,40 +41,32 @@ const Cursor = () => {
       });
     };
 
-    const addHoverEffect = () => {
-      gsap.to(cursor, {
-        scale: 2,
-        backgroundColor: "rgba(255,255,255,1)",
-        mixBlendMode: "difference",
-      });
+    const handleMouseOver = (e) => {
+      if (e.target.closest(HOVER_SELECTOR)) {
+        gsap.to(cursor, {
+          scale: 2,
+          duration: 0.2,
+        });
+      }
     };
 
-    const removeHoverEffect = () => {
-      gsap.to(cursor, {
-        scale: 1,
-        backgroundColor: "white",
-        mixBlendMode: "normal",
-      });
+    const handleMouseOut = (e) => {
+      if (e.target.closest(HOVER_SELECTOR)) {
+        gsap.to(cursor, {
+          scale: 1,
+          duration: 0.2,
+        });
+      }
     };
 
-    // Hover Targets
-    const hoverElementsOne = document.querySelectorAll(
-      "button, a, .magnet, .cursor-hover, img"
-    );
-
-    hoverElementsOne.forEach((el) => {
-      el.addEventListener("mouseenter", addHoverEffect);
-      el.addEventListener("mouseleave", removeHoverEffect);
-    });
-
-    document.addEventListener("mousemove", moveCursor);
+    document.addEventListener("mousemove", moveCursor, { passive: true });
+    document.addEventListener("mouseover", handleMouseOver);
+    document.addEventListener("mouseout", handleMouseOut);
 
     return () => {
       document.removeEventListener("mousemove", moveCursor);
-      hoverElementsOne.forEach((el) => {
-        el.removeEventListener("mouseenter", addHoverEffect);
-        el.removeEventListener("mouseleave", removeHoverEffect);
-      });
+      document.removeEventListener("mouseover", handleMouseOver);
+      document.removeEventListener("mouseout", handleMouseOut);
     };
   }, [isMobile]);
 

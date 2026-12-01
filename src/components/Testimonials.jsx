@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, useState } from 'react';
+import { useRef, useEffect, useState } from 'react';
 
 const Testimonials = () => {
     const testimonials = [
@@ -89,15 +89,18 @@ const Testimonials = () => {
         if (!container) return;
 
         const handleDown = (e) => {
+            const pageX = e.pageX ?? e.touches?.[0]?.pageX;
+            if (pageX == null) return;
             isDragging.current = true;
-            startX.current = e.pageX || e.touches[0].pageX;
+            startX.current = pageX;
             scrollLeft.current = container.scrollLeft;
             container.style.cursor = 'grabbing';
         };
 
         const handleMove = (e) => {
             if (!isDragging.current) return;
-            const x = e.pageX || e.touches[0].pageX;
+            const x = e.pageX ?? e.touches?.[0]?.pageX;
+            if (x == null) return;
             const walk = (x - startX.current) * 1.5;
             container.scrollLeft = scrollLeft.current - walk;
         };
@@ -135,7 +138,7 @@ const Testimonials = () => {
                 <div className="text-right mb-10">
                 <div>
              <p className="text-sm font-spacebold uppercase tracking-wide text-heading">5. What Our Clients Say</p>
-             <h2 className="text-4xl font-spacelight mt-2 leading-snug">Hear it from those who’ve <span class='text-purple'>worked</span> with<br /> us — real <span class='text-purple'>feedback</span>, real results.
+             <h2 className="text-4xl font-spacelight mt-2 leading-snug">Hear it from those who’ve <span className='text-purple'>worked</span> with<br /> us — real <span className='text-purple'>feedback</span>, real results.
              </h2>
              </div>
              </div>

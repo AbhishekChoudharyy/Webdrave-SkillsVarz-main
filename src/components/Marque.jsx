@@ -13,15 +13,15 @@ function Marquee() {
           initial={{ x: "0" }}
           animate={{ x: "-100%" }}
           transition={{ repeat: Infinity, ease: "linear", duration: 8 }}
-          className="text-[14vw] leading-none font-spacebold uppercase py-[3vw] -mt-[1.5vw] -mb-[1vw] font-semibold pr-[1r]"
+          className="text-[14vw] leading-none font-spacebold uppercase py-[3vw] -mt-[1.5vw] -mb-[1vw] font-semibold pr-[1rem]"
         >
-          DESIGNING THE <span class="text-[#5B68E4]">FUTURE -</span>
+          DESIGNING THE <span className="text-[#5B68E4]">FUTURE -</span>
         </motion.h1>
         <motion.h1
           initial={{ x: "0" }}
           animate={{ x: "-100%" }}
           transition={{ repeat: Infinity, ease: "linear", duration: 8 }}
-          className="text-[14vw] leading-none font-spacebold uppercase py-[3vw] -mt-[1.5vw] -mb-[1vw] font-semibold pr-[1r]"
+          className="text-[14vw] leading-none font-spacebold uppercase py-[3vw] -mt-[1.5vw] -mb-[1vw] font-semibold pr-[1rem]"
         >
           DESIGNING THE FUTURE
         </motion.h1>

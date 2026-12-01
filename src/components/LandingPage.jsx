@@ -1,12 +1,15 @@
-import React, { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import CircularText from './CircularText';
 import Video from './landingvideo';
 import RoundedButton from './Button';
 import Magnet from './Magnet';
 import { gsap } from 'gsap';
 
 const Landingpage = () => {
+  const navigate = useNavigate();
+  const [bgVideoFailed, setBgVideoFailed] = useState(false);
+
   useEffect(() => {
     // GSAP animations for elements
     gsap.fromTo(
@@ -26,16 +29,19 @@ const Landingpage = () => {
     <section className="relative w-full h-screen bg-black overflow-hidden text-white flex items-center justify-center">
       {/* Background (abstract flowing design) */}
       <div className="absolute inset-0 z-0 opacity-80">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="w-full h-full object-cover"
-        >
-          <source src="videos/bg video.webm" type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
+        {!bgVideoFailed && (
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            onError={() => setBgVideoFailed(true)}
+            className="w-full h-full object-cover"
+          >
+            <source src="/videos/bg video.webm" type="video/webm" />
+            Your browser does not support the video tag.
+          </video>
+        )}
       </div>
 
       {/* Content */}
@@ -48,11 +54,21 @@ const Landingpage = () => {
         </h1>
         <div className="font-spaceregular flex flex-wrap gap-4 justify-center">
           <Magnet padding={50} disabled={false} magnetStrength={10}>
-            <RoundedButton label="Contact" icon={ArrowRight} className="button" />
+            <RoundedButton
+              label="Contact"
+              icon={ArrowRight}
+              className="button"
+              onClick={() => navigate('/contact')}
+            />
           </Magnet>
 
           <Magnet padding={50} disabled={false} magnetStrength={10}>
-            <RoundedButton label="Explore us" icon={ArrowRight} className="button" />
+            <RoundedButton
+              label="Explore us"
+              icon={ArrowRight}
+              className="button"
+              onClick={() => navigate('/works')}
+            />
           </Magnet>
         </div>
       </div>
@@ -60,8 +76,6 @@ const Landingpage = () => {
       <div className="absolute bottom-40 left-60 max-sm:top-30 max-sm:left-41 ">
         <Video />
       </div>
-
-      {/* Scroll text circle */}
     </section>
   );
 };
