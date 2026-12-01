@@ -2,25 +2,25 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 
 const Loader = () => {
-  const loaderRef = useRef();
+  const loaderRef = useRef(null);
 
   useEffect(() => {
-    const tl = gsap.timeline();
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline();
 
-    tl.from(loaderRef.current, {
-      opacity: 0,
-      scale: 3,
-      duration: 0.8,
-      ease: "power3.out",
-    });
-    tl.to(loaderRef.current, {
-      opacity: 0,
-      duration: 0.6,
-      delay: 1,
-      ease: "power2.inOut",
-    });
+      tl.fromTo(
+        loaderRef.current,
+        { opacity: 0, scale: 3 },
+        { opacity: 1, scale: 1, duration: 0.8, ease: "power3.out" }
+      ).to(loaderRef.current, {
+        opacity: 0,
+        duration: 0.6,
+        delay: 1,
+        ease: "power2.inOut",
+      });
+    }, loaderRef);
 
-    return () => tl.kill();
+    return () => ctx.revert();
   }, []);
 
   return (

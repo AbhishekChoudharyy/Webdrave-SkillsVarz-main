@@ -82,30 +82,69 @@ const TextPressure = ({
   const setSize = useCallback(() => {
     if (!containerRef.current || !titleRef.current) return;
 
-    const { width: containerW, height: containerH } = containerRef.current.getBoundingClientRect();
-    let newFontSize = containerW / Math.max(1, chars.length / 2);
-    newFontSize = Math.max(newFontSize, minFontSize);
+    const styles = window.getComputedStyle(containerRef.current);
+    const padX =
+      (parseFloat(styles.paddingLeft) || 0) + (parseFloat(styles.paddingRight) || 0);
+    const availableW = Math.max(0, containerRef.current.clientWidth - padX);
+    const containerH = containerRef.current.clientHeight;
 
-    setFontSize(newFontSize);
+    const initialEstimate = Math.max(
+      minFontSize,
+      availableW / Math.max(1, chars.length * 0.72)
+    );
+
+    setFontSize(initialEstimate);
     setScaleY(1);
     setLineHeight(1);
 
     requestAnimationFrame(() => {
-      if (!titleRef.current) return;
-      const textRect = titleRef.current.getBoundingClientRect();
+      if (!titleRef.current || !containerRef.current) return;
 
-      if (scale && textRect.height > 0) {
-        const yRatio = containerH / textRect.height;
-        setScaleY(yRatio);
-        setLineHeight(yRatio);
+      const totalCharsWidth = spansRef.current.reduce(
+        (acc, span) => acc + (span ? span.getBoundingClientRect().width : 0),
+        0
+      );
+
+      let fittedFontSize = initialEstimate;
+      if (totalCharsWidth > 0 && availableW > 0) {
+        // Reserve ~14% horizontal room for flex spacing and hover width/weight expansion
+        const targetFill = width ? 0.86 : 0.94;
+        fittedFontSize = Math.max(
+          minFontSize,
+          initialEstimate * ((availableW * targetFill) / totalCharsWidth)
+        );
       }
+
+      setFontSize(fittedFontSize);
+
+      requestAnimationFrame(() => {
+        if (!titleRef.current) return;
+        const textRect = titleRef.current.getBoundingClientRect();
+
+        if (scale && textRect.height > 0 && containerH > 0) {
+          const yRatio = containerH / textRect.height;
+          setScaleY(yRatio);
+          setLineHeight(yRatio);
+        }
+      });
     });
-  }, [chars.length, minFontSize, scale]);
+  }, [chars.length, minFontSize, scale, width]);
 
   useEffect(() => {
     setSize();
     window.addEventListener('resize', setSize);
-    return () => window.removeEventListener('resize', setSize);
+
+    let active = true;
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        if (active) setSize();
+      });
+    }
+
+    return () => {
+      active = false;
+      window.removeEventListener('resize', setSize);
+    };
   }, [setSize]);
 
   useEffect(() => {
@@ -134,7 +173,7 @@ const TextPressure = ({
             return minVal + (maxVal - minVal) * ratio;
           };
 
-          const wdth = width ? Math.round(getAttr(d, 25, 151)) : 100;
+          const wdth = width ? Math.round(getAttr(d, 25, 118)) : 100;
           const wght = weight ? Math.round(getAttr(d, 100, 900)) : 400;
           const slntVal = italic ? getAttr(d, 0, -10).toFixed(2) : 0;
           const italVal = italic ? getAttr(d, 0, 1).toFixed(2) : 0;
@@ -153,10 +192,10 @@ const TextPressure = ({
   }, [width, weight, italic, alpha, chars.length]);
 
   return (
-    <div>
+    <div className="w-full overflow-hidden">
       <div
         ref={containerRef}
-        className="relative w-full min-h-[110px] sm:min-h-[180px] md:min-h-[260px] px-2 md:px-6 overflow-hidden bg-transparent flex items-center"
+        className="relative w-full min-h-[110px] sm:min-h-[180px] md:min-h-[260px] px-6 md:px-10 overflow-hidden bg-transparent flex items-center"
       >
         <style>{`
           ${
@@ -187,7 +226,7 @@ const TextPressure = ({
 
         <h1
           ref={titleRef}
-          className={`w-full text-pressure-title ${className} ${flex ? 'flex justify-between' : ''} ${stroke ? 'stroke' : ''} uppercase text-center select-none`}
+          className={`w-full max-w-full overflow-hidden text-pressure-title ${className} ${flex ? 'flex justify-between items-center' : ''} ${stroke ? 'stroke' : ''} uppercase text-center select-none`}
           style={{
             fontFamily: `'${fontFamily}', sans-serif`,
             fontSize: `${fontSize}px`,
