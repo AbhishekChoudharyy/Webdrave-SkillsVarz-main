@@ -85,9 +85,6 @@ const Landingpage = () => {
             <ShieldCheck size={14} className="text-purple" />
             GST Verified
           </span>
-          <span className="text-white/60 text-[11px] uppercase tracking-wider px-2">
-            Operated by Soni Enterprises
-          </span>
         </button>
       </div>
 
